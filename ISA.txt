@@ -1,0 +1,31 @@
+Instruction length is 32 bits. the 8 most significant bits are the opcode, and the lower 3 bytes are the operands.
+
+Valid & Accessible registers take up indices 0x00 - 0x3F (63), though have a maximum unsigned theoretical limit of 0xFF (255)
+
+currently, 16 bits of memory are addressible.
+
+Program counter (PC) (hereafter possible referred to as Instruction Pointer, IP) is an unsigned long. (or to be treated as one)
+
+Data Counter (DC) is also an unsigned long. It is inaccessible to the program being ran. This is a private value, usually set as a pos/neg offset of the PC used to fetch data for instructions that cannot fit their operands and opcode in a single int. Updated sporadically.
+
+STATE is the EM_STATE struct instance for the emulator.
+
+GPU/BUF instructions always begin with "GPU_"
+
+INSTRUCTIONS:
+
+MOVLONG2REG (OPCODE 0x00) [ushort address], [ubyte reg]; // moves a long value at address to reg.
+MOVBYTE2REG (OPCODE 0x01) [ushort address]. [ubyte reg]; // outputs to the lowest byte of reg.
+MOVBYTE2ADDR (OPCODE 0x02) [ushort address],[ubyte reg]; // takes lowest byte at reg and writes to address.
+MOVLONG2ADDR (OPCODE 0x03) [ushort adress], [ushort reg]; // writes long value to address.
+CLRREG (OPCODE 0x04) [ubyte reg], [ubyte], [ubyte]; // sets register value to 0.
+CLRMEMREGION (OPCODE 0x05) [ushort address],[ubyte numBytes]; // sets numBytes bytes to 0. numBytes cannot be 0.
+CPYPC2REG (OPCODE 0x06) [ubyte reg],[ubyte],[ubyte]; // copies PC to reg.
+JMPR (OPCODE 0x07) [short addresses], [ubyte]; // adds value at addresses to PC. new PC will be interpeted as an instruction
+JMPA (OPCODE 0x08) [ubyte], [ubyte], [ubyte] ++32; // sets DC to PC+1, reads value at DC and sets PC as DC's value.
+MEMCPY (OPCODE 0x09) [ushort src], [ubyte bytes] ++ 32 [ushort dest]; copies bytes bytes starting from src to dest. bytes cannot be 0.
+MEMMOV (OPCODE 0x0A) [ushort src], [ubyte bytes] ++ 32 [ushort dest]; moves bytes bytes starting from src to dest. bytes cannot be 0.
+TESTINVALIDOPCODE (OPCODE 0x0B) [ubyte ],[ubyte ],[ubyte outReg]; // makes outReg equal to STATE.error_flag | 0x01.
+
+
+PAUSE (OPCODE 0x0F) [ushort rep], [ubyte]; //executes pause for rep iterations. 
