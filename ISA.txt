@@ -6,7 +6,7 @@ currently, 16 bits of memory are addressible.
 
 Program counter (PC) (hereafter possible referred to as Instruction Pointer, IP) is an unsigned long. (or to be treated as one)
 
-Data Counter (DC) is also an unsigned long. It is inaccessible to the program being ran. This is a private value, usually set as a pos/neg offset of the PC used to fetch data for instructions that cannot fit their operands and opcode in a single int. Updated sporadically.
+Any value after the PC may be peeked so long as it is under the length of the program. (PC_MAX)
 
 STATE is the EM_STATE struct instance for the emulator.
 
